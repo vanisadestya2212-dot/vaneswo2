@@ -186,6 +186,13 @@
       background: #D4AF37;
       border-radius: 9999px;
     }
+
+    /* Active Catalog Filter Tab */
+    .catalog-tab-active {
+      background-color: #8C2334;
+      color: #FFFFFF;
+      border-color: #D4AF37;
+    }
   </style>
 </head>
 <body class="bg-[#0C0A09] text-white font-sans antialiased selection:bg-brand-maroon selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
@@ -259,48 +266,128 @@
 
   <main class="flex-grow flex flex-col justify-between">
 
-    <!-- SECTION 4: GALERI PORTOFOLIO PREVIEW -->
-    <section class="py-20 bg-[#100D0C] border-t border-b border-white/10 relative z-20">
+    <!-- SECTION 4: GALERI PORTOFOLIO & KATALOG VIDEO PERNIKAHAN -->
+    <section id="video-katalog" class="py-20 bg-[#100D0C] border-t border-b border-white/10 relative z-20">
       <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-gold block mb-1">Dokumentasi Momen Sakral</span>
-            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Galeri Pengantin Vanes WO</h2>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-gold block mb-1">Katalog Foto & Video Momen Sakral</span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Galeri & Katalog Vanes WO</h2>
           </div>
-          <a href="galeri.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-semibold uppercase tracking-wider transition-all self-start">
-            <span>Buka Galeri Selengkapnya</span>
+          <a href="paket.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-semibold uppercase tracking-wider transition-all self-start">
+            <span>Lihat Pilihan Paket</span>
             <i class="fas fa-arrow-right text-xs"></i>
           </a>
         </div>
 
+        <!-- Filter Tabs Katalog (Semua / Foto / Video) -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-8">
+          <button onclick="filterCatalog('all', this)" class="catalog-filter-btn catalog-tab-active px-5 py-2 rounded-full border border-white/20 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+            Semua Katalog (6)
+          </button>
+          <button onclick="filterCatalog('photo', this)" class="catalog-filter-btn px-5 py-2 rounded-full border border-white/20 bg-white/5 text-gray-200 hover:border-brand-gold/60 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+            <i class="fas fa-camera mr-1.5 text-brand-gold"></i>Foto (3)
+          </button>
+          <button onclick="filterCatalog('video', this)" class="catalog-filter-btn px-5 py-2 rounded-full border border-white/20 bg-white/5 text-gray-200 hover:border-brand-gold/60 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+            <i class="fas fa-video mr-1.5 text-brand-gold"></i>Video Katalog (3)
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          <!-- Item 1 -->
-          <div class="rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=90', 'Dimas & Sekar — Solo Putri Royal Wedding')">
+          <!-- Photo Item 1 -->
+          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=90', 'Dimas & Sekar — Solo Putri Royal Wedding')">
             <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Dimas & Sekar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+              <i class="fas fa-image text-brand-gold mr-1"></i> Foto
+            </span>
             <div class="absolute bottom-5 left-5 right-5 text-left">
               <span class="text-[11px] text-brand-goldLight uppercase font-medium">Gedung Arsip Nasional</span>
               <h4 class="font-serif text-xl font-bold text-white">Dimas & Sekar (Adat Jawa)</h4>
             </div>
           </div>
 
-          <!-- Item 2 -->
-          <div class="rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90', 'Rian & Annisa — Sunda Siger Glamour')">
+          <!-- Photo Item 2 -->
+          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90', 'Rian & Annisa — Sunda Siger Glamour')">
             <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Rian & Annisa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+              <i class="fas fa-image text-brand-gold mr-1"></i> Foto
+            </span>
             <div class="absolute bottom-5 left-5 right-5 text-left">
               <span class="text-[11px] text-brand-goldLight uppercase font-medium">InterContinental Pondok Indah</span>
               <h4 class="font-serif text-xl font-bold text-white">Rian & Annisa (Adat Sunda)</h4>
             </div>
           </div>
 
-          <!-- Item 3 -->
-          <div class="rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=90', 'Kevin & Olivia — Grand Ballroom Ritz-Carlton')">
+          <!-- Photo Item 3 -->
+          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=90', 'Kevin & Olivia — Grand Ballroom Ritz-Carlton')">
             <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Kevin & Olivia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
+              <i class="fas fa-image text-brand-gold mr-1"></i> Foto
+            </span>
             <div class="absolute bottom-5 left-5 right-5 text-left">
               <span class="text-[11px] text-brand-goldLight uppercase font-medium">The Ritz-Carlton Pacific Place</span>
               <h4 class="font-serif text-xl font-bold text-white">Kevin & Olivia (Modern Classic)</h4>
+            </div>
+          </div>
+
+          <!-- Video Katalog Item 1 (TikTok @pendhopoayemtentrem) -->
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/50 relative group h-80 bg-black flex flex-col">
+            <iframe
+              src="https://www.tiktok.com/player/v1/7605425012518014226?autoplay=0&loop=1&controls=1&rel=0"
+              title="Video Katalog TikTok @pendhopoayemtentrem"
+              class="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+            <span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-brand-gold/40 pointer-events-none">
+              <i class="fab fa-tiktok text-brand-gold mr-1"></i> @pendhopoayemtentrem
+            </span>
+            <button onclick="openTikTokLightbox('7605425012518014226', 'Video Katalog — Pendhopo Ayem Tentrem (@pendhopoayemtentrem)', 'https://www.tiktok.com/@pendhopoayemtentrem/video/7605425012518014226?is_from_webapp=1&sender_device=pc&web_id=7628075263754110482')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 hover:bg-brand-gold hover:text-brand-charcoal border border-brand-gold/50 text-brand-goldLight text-[10px] font-bold uppercase cursor-pointer transition-all" title="Perbesar Video">
+              <i class="fas fa-expand mr-1"></i>Perbesar
+            </button>
+          </div>
+
+          <!-- Video Katalog Item 2 -->
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4', 'Video Katalog — Kirab Pengantin Sakral (Dimas & Sekar)')">
+            <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="fallbackToLocalVideo(this)">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4" type="video/mp4">
+              <source src="wedding-bg.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20"></div>
+            <span class="absolute top-4 left-4 bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-brand-gold/40">
+              <i class="fas fa-video text-brand-gold mr-1"></i> Video Katalog
+            </span>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-black/70 border-2 border-brand-gold text-brand-gold flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl">
+                <i class="fas fa-play text-lg ml-0.5"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-5 left-5 right-5 text-left">
+              <span class="text-[11px] text-brand-goldLight uppercase font-medium">Kraton Ageng & Akad</span>
+              <h4 class="font-serif text-xl font-bold text-white">Prosesi Kirab Pengantin</h4>
+            </div>
+          </div>
+
+          <!-- Video Katalog Item 3 (Local wedding-bg.mp4) -->
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('wedding-bg.mp4', 'Video Katalog — Aftermovie Parahyangan Kencana (Rian & Annisa)')">
+            <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <source src="wedding-bg.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20"></div>
+            <span class="absolute top-4 left-4 bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-brand-gold/40">
+              <i class="fas fa-video text-brand-gold mr-1"></i> Video Katalog
+            </span>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-black/70 border-2 border-brand-gold text-brand-gold flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl">
+                <i class="fas fa-play text-lg ml-0.5"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-5 left-5 right-5 text-left">
+              <span class="text-[11px] text-brand-goldLight uppercase font-medium">Parahyangan & Modern Classic</span>
+              <h4 class="font-serif text-xl font-bold text-white">Cinematic Wedding Teaser</h4>
             </div>
           </div>
         </div>
@@ -341,6 +428,10 @@
           <input type="tel" id="modal-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
         </div>
         <div>
+          <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Email Aktif *</label>
+          <input type="email" id="modal-email" required placeholder="contoh@email.com" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+        </div>
+        <div>
           <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Estimasi Tanggal Acara</label>
           <input type="date" id="modal-date" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
         </div>
@@ -354,12 +445,41 @@
 
   <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
-    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-brand-gold text-3xl focus:outline-none z-50">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-brand-gold text-3xl focus:outline-none z-50 cursor-pointer">
       <i class="fas fa-times"></i>
     </button>
     <div class="max-w-4xl w-full flex flex-col items-center">
       <img id="lightbox-img" src="" alt="Full View Foto" class="max-h-[75vh] w-auto max-w-full rounded-xl object-contain shadow-2xl border border-brand-gold/40">
       <p id="lightbox-caption" class="font-serif text-lg sm:text-xl text-brand-goldLight font-bold mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Video Lightbox Modal -->
+  <div id="video-lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <button onclick="closeVideoLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-brand-gold text-3xl focus:outline-none z-50 cursor-pointer">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div class="w-full rounded-2xl overflow-hidden border border-brand-gold/40 bg-black shadow-2xl">
+        <iframe
+          id="lightbox-tiktok-iframe"
+          src=""
+          title="TikTok Video Player"
+          class="w-full h-[70vh] border-0 hidden"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+        <video id="lightbox-video" controls playsinline class="w-full max-h-[75vh] bg-black" onerror="fallbackToLocalVideo(this)">
+          <source id="lightbox-video-src" src="" type="video/mp4">
+          <source src="wedding-bg.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+        <p id="lightbox-video-caption" class="font-serif text-lg sm:text-xl text-brand-goldLight font-bold text-center"></p>
+        <a id="lightbox-tiktok-link" href="#" target="_blank" class="hidden px-4 py-1.5 rounded-full border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-bold uppercase tracking-wider transition-all">
+          <i class="fab fa-tiktok mr-1"></i> Buka di TikTok
+        </a>
+      </div>
     </div>
   </div>
 
@@ -540,6 +660,11 @@
                 <label class="block text-xs font-medium text-gray-300 mb-1.5">Perkiraan Tanggal</label>
                 <input type="date" id="cart-client-date" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-brand-gold text-white text-sm outline-none transition-colors [color-scheme:dark]">
               </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1.5">Email Aktif *</label>
+              <input type="email" id="cart-client-email" required placeholder="contoh@email.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-brand-gold text-white text-sm outline-none transition-colors">
             </div>
 
             <div>
@@ -940,6 +1065,7 @@
 
       const clientName = document.getElementById('cart-client-name').value.trim();
       const clientWa = document.getElementById('cart-client-wa').value.trim();
+      const clientEmail = document.getElementById('cart-client-email').value.trim();
       const clientDate = document.getElementById('cart-client-date').value || 'Belum Ditentukan';
       const clientVenue = document.getElementById('cart-client-venue').value.trim() || 'Belum Ditentukan';
       const clientNotes = document.getElementById('cart-client-notes').value.trim() || '-';
@@ -968,6 +1094,7 @@ ${packageListText}
 👤 *DATA CALON MEMPELAI:*
 • Nama Mempelai: *${clientName}*
 • No. WhatsApp: *${clientWa}*
+• Email: *${clientEmail}*
 • Perkiraan Tanggal Acara: *${clientDate}*
 • Lokasi / Venue: *${clientVenue}*
 • Catatan Tambahan: ${clientNotes}
@@ -1041,8 +1168,9 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       event.preventDefault();
       const name = document.getElementById('modal-name').value;
       const wa = document.getElementById('modal-wa').value;
+      const email = document.getElementById('modal-email').value;
       const date = document.getElementById('modal-date').value || 'Belum Ditentukan';
-      const msg = `Halo Vanes Wedding Organizer,%0A%0ASaya ingin konsultasi paket:%0A- Paket: ${encodeURIComponent(selectedPkg)}%0A- Mempelai: ${encodeURIComponent(name)}%0A- WhatsApp: ${encodeURIComponent(wa)}%0A- Tanggal: ${encodeURIComponent(date)}%0A%0AMohon info ketersediaan slot tim Vanes WO. Terima kasih!`;
+      const msg = `Halo Vanes Wedding Organizer,%0A%0ASaya ingin konsultasi / reservasi paket:%0A- Paket: ${encodeURIComponent(selectedPkg)}%0A- Mempelai: ${encodeURIComponent(name)}%0A- WhatsApp: ${encodeURIComponent(wa)}%0A- Email: ${encodeURIComponent(email)}%0A- Tanggal: ${encodeURIComponent(date)}%0A%0AMohon info ketersediaan slot tim Vanes WO. Terima kasih!`;
       window.open(`https://wa.me/6288216500645?text=${msg}`, '_blank');
       closeBookingModal();
     }
@@ -1056,6 +1184,104 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       const concept = document.getElementById('home-concept').value;
       const msg = `Halo Vanes Wedding Organizer,%0A%0ASaya ingin jadwalkan konsultasi pernikahan:%0A- Nama Mempelai: ${encodeURIComponent(bride)}%0A- WhatsApp: ${encodeURIComponent(wa)}%0A- Tanggal Acara: ${encodeURIComponent(date)}%0A- Konsep: ${encodeURIComponent(concept)}%0A%0AMohon jadwal konsultasi gratis. Terima kasih!`;
       window.open(`https://wa.me/6288216500645?text=${msg}`, '_blank');
+    }
+
+    // Video Lightbox & Catalog Filter
+    function fallbackToLocalVideo(videoEl) {
+      if (!videoEl || videoEl.dataset.fallbackApplied === 'true') return;
+      videoEl.dataset.fallbackApplied = 'true';
+      videoEl.src = 'wedding-bg.mp4';
+      videoEl.load();
+      videoEl.play().catch(() => {});
+    }
+
+    function openTikTokLightbox(videoId, caption, tiktokUrl = '') {
+      const modal = document.getElementById('video-lightbox-modal');
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const video = document.getElementById('lightbox-video');
+      const captionEl = document.getElementById('lightbox-video-caption');
+      const linkEl = document.getElementById('lightbox-tiktok-link');
+      if (!modal || !tiktokEl) return;
+
+      if (video) {
+        video.pause();
+        video.classList.add('hidden');
+      }
+      tiktokEl.src = `https://www.tiktok.com/player/v1/${videoId}?autoplay=1&loop=1&controls=1&rel=0`;
+      tiktokEl.classList.remove('hidden');
+      if (captionEl) captionEl.textContent = caption || '';
+      if (linkEl) {
+        if (tiktokUrl) {
+          linkEl.href = tiktokUrl;
+          linkEl.classList.remove('hidden');
+        } else {
+          linkEl.classList.add('hidden');
+        }
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function openVideoLightbox(src, caption) {
+      const modal = document.getElementById('video-lightbox-modal');
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const video = document.getElementById('lightbox-video');
+      const captionEl = document.getElementById('lightbox-video-caption');
+      const linkEl = document.getElementById('lightbox-tiktok-link');
+      if (!modal || !video) return;
+      if (tiktokEl) {
+        tiktokEl.src = '';
+        tiktokEl.classList.add('hidden');
+      }
+      if (linkEl) linkEl.classList.add('hidden');
+      video.classList.remove('hidden');
+      video.dataset.fallbackApplied = 'false';
+      video.src = src;
+      if (captionEl) captionEl.textContent = caption || '';
+      modal.classList.remove('hidden');
+      video.load();
+      video.play().catch(() => {});
+    }
+
+    function closeVideoLightbox() {
+      const modal = document.getElementById('video-lightbox-modal');
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const video = document.getElementById('lightbox-video');
+      if (tiktokEl) {
+        tiktokEl.src = '';
+        tiktokEl.classList.add('hidden');
+      }
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      if (modal) modal.classList.add('hidden');
+    }
+
+    const videoLightboxEl = document.getElementById('video-lightbox-modal');
+    if (videoLightboxEl) {
+      videoLightboxEl.addEventListener('click', (e) => {
+        if (e.target.id === 'video-lightbox-modal') closeVideoLightbox();
+      });
+    }
+
+    function filterCatalog(type, btnEl) {
+      document.querySelectorAll('.catalog-filter-btn').forEach(btn => {
+        btn.classList.remove('catalog-tab-active');
+        btn.classList.add('bg-white/5', 'text-gray-200');
+      });
+      if (btnEl) {
+        btnEl.classList.add('catalog-tab-active');
+        btnEl.classList.remove('bg-white/5', 'text-gray-200');
+      }
+      document.querySelectorAll('.catalog-card').forEach(card => {
+        const cardType = card.getAttribute('data-catalog-type');
+        if (type === 'all' || cardType === type) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
     }
 
     // Initial render on load

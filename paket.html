@@ -186,6 +186,20 @@
       background: #D4AF37;
       border-radius: 9999px;
     }
+
+    /* Full-Cover Video Embed (fills 100% container cleanly without black bars or platform UI) */
+    .tiktok-full-cover {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 325%;
+      min-height: 100%;
+      border: none;
+      transform: translate(-50%, -50%) scale(1.08);
+      transform-origin: center center;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-[#0C0A09] text-white font-sans antialiased selection:bg-brand-maroon selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
@@ -270,7 +284,7 @@
             <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Paket Pilihan Keluarga Indonesia.</h2>
           </div>
           
-          <div class="flex items-center gap-3 self-start md:self-end">
+          <div class="flex flex-wrap items-center gap-3 self-start md:self-end">
             <!-- Scroll Arrow Buttons for sideways navigation -->
             <button onclick="scrollPackages('left')" class="w-10 h-10 rounded-full border border-brand-gold/50 bg-black/60 hover:bg-brand-gold hover:text-brand-charcoal text-brand-goldLight flex items-center justify-center transition-all cursor-pointer shadow-lg" title="Geser ke Kiri">
               <i class="fas fa-chevron-left text-sm"></i>
@@ -278,8 +292,12 @@
             <button onclick="scrollPackages('right')" class="w-10 h-10 rounded-full border border-brand-gold/50 bg-black/60 hover:bg-brand-gold hover:text-brand-charcoal text-brand-goldLight flex items-center justify-center transition-all cursor-pointer shadow-lg" title="Geser ke Kanan">
               <i class="fas fa-chevron-right text-sm"></i>
             </button>
-            <a href="paket.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-maroon text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-maroonDark transition-all shadow-md ml-2">
-              <span>Buka Halaman Paket Lengkap</span>
+            <button onclick="openComplaintModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-red-400/60 bg-red-950/30 hover:bg-red-900/50 text-red-200 text-xs font-semibold uppercase tracking-wider transition-all shadow-md cursor-pointer">
+              <i class="fas fa-exclamation-circle text-xs"></i>
+              <span>Ajukan Komplain</span>
+            </button>
+            <a href="index.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-maroon text-white text-xs font-semibold uppercase tracking-wider hover:bg-brand-maroonDark transition-all shadow-md">
+              <span>Kembali ke Beranda</span>
               <i class="fas fa-arrow-right text-xs"></i>
             </a>
           </div>
@@ -300,7 +318,13 @@
           <!-- Paket 1: Adat Jawa -->
           <div class="flex-shrink-0 w-[310px] sm:w-[350px] lg:w-[380px] snap-start bg-white/5 rounded-2xl overflow-hidden border border-white/10 p-6 flex flex-col justify-between hover:border-brand-gold/60 transition-all shadow-xl">
             <div>
-              <span class="bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block mb-3">Adat Jawa</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block">Adat Jawa</span>
+                <button onclick="openTikTokLightbox('7630659209889139988', 'Video Konsep — Paket Kraton Ageng (Adat Jawa)')" class="text-[11px] text-brand-goldLight hover:text-brand-gold flex items-center gap-1.5 font-semibold cursor-pointer" title="Lihat Video Konsep">
+                  <i class="fas fa-play-circle text-brand-gold"></i>
+                  <span>Video Konsep</span>
+                </button>
+              </div>
               <h3 class="font-serif text-xl font-bold text-white mb-2">Paket Kraton Ageng</h3>
               
               <!-- BIG PRICE -->
@@ -326,13 +350,22 @@
               <button onclick="openBookingModal('Paket Kraton Ageng (Adat Jawa) - Rp 68 Juta')" class="py-2.5 px-3 rounded-xl border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Konsultasi WA">
                 <i class="fab fa-whatsapp text-sm"></i>
               </button>
+              <button onclick="openComplaintModal('Paket Kraton Ageng (Adat Jawa)')" class="py-2.5 px-3 rounded-xl border border-red-400/50 bg-red-950/30 text-red-200 hover:bg-red-900/60 text-xs font-bold flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Ajukan Komplain Paket Ini">
+                <i class="fas fa-exclamation-circle text-sm"></i>
+              </button>
             </div>
           </div>
 
           <!-- Paket 2: Adat Sunda -->
           <div class="flex-shrink-0 w-[310px] sm:w-[350px] lg:w-[380px] snap-start bg-white/5 rounded-2xl overflow-hidden border border-white/10 p-6 flex flex-col justify-between hover:border-brand-gold/60 transition-all shadow-xl">
             <div>
-              <span class="bg-amber-700 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block mb-3">Adat Sunda</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-amber-700 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block">Adat Sunda</span>
+                <button onclick="openVideoLightbox('wedding-bg.mp4', 'Video Konsep — Parahyangan Kencana (Adat Sunda)')" class="text-[11px] text-brand-goldLight hover:text-brand-gold flex items-center gap-1.5 font-semibold cursor-pointer" title="Lihat Video Konsep">
+                  <i class="fas fa-play-circle text-brand-gold"></i>
+                  <span>Video Konsep</span>
+                </button>
+              </div>
               <h3 class="font-serif text-xl font-bold text-white mb-2">Parahyangan Kencana</h3>
               
               <!-- BIG PRICE -->
@@ -358,13 +391,22 @@
               <button onclick="openBookingModal('Paket Parahyangan Kencana (Adat Sunda) - Rp 65 Juta')" class="py-2.5 px-3 rounded-xl border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Konsultasi WA">
                 <i class="fab fa-whatsapp text-sm"></i>
               </button>
+              <button onclick="openComplaintModal('Paket Parahyangan Kencana (Adat Sunda)')" class="py-2.5 px-3 rounded-xl border border-red-400/50 bg-red-950/30 text-red-200 hover:bg-red-900/60 text-xs font-bold flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Ajukan Komplain Paket Ini">
+                <i class="fas fa-exclamation-circle text-sm"></i>
+              </button>
             </div>
           </div>
 
           <!-- Paket 3: Modern Classic -->
           <div class="flex-shrink-0 w-[310px] sm:w-[350px] lg:w-[380px] snap-start bg-white/5 rounded-2xl overflow-hidden border border-white/10 p-6 flex flex-col justify-between hover:border-brand-gold/60 transition-all shadow-xl">
             <div>
-              <span class="bg-indigo-900 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block mb-3">Modern Classic</span>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-indigo-900 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block">Modern Classic</span>
+                <button onclick="openVideoLightbox('https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-having-their-first-dance-42998-large.mp4', 'Video Konsep — Paket Modern Elegance')" class="text-[11px] text-brand-goldLight hover:text-brand-gold flex items-center gap-1.5 font-semibold cursor-pointer" title="Lihat Video Konsep">
+                  <i class="fas fa-play-circle text-brand-gold"></i>
+                  <span>Video Konsep</span>
+                </button>
+              </div>
               <h3 class="font-serif text-xl font-bold text-white mb-2">Modern Elegance</h3>
               
               <!-- BIG PRICE -->
@@ -390,6 +432,9 @@
               <button onclick="openBookingModal('Paket Modern Elegance - Rp 55 Juta')" class="py-2.5 px-3 rounded-xl border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Konsultasi WA">
                 <i class="fab fa-whatsapp text-sm"></i>
               </button>
+              <button onclick="openComplaintModal('Paket Modern Elegance')" class="py-2.5 px-3 rounded-xl border border-red-400/50 bg-red-950/30 text-red-200 hover:bg-red-900/60 text-xs font-bold flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Ajukan Komplain Paket Ini">
+                <i class="fas fa-exclamation-circle text-sm"></i>
+              </button>
             </div>
           </div>
 
@@ -397,7 +442,13 @@
           <div class="flex-shrink-0 w-[310px] sm:w-[350px] lg:w-[380px] snap-start bg-gradient-to-b from-brand-maroonDark/40 to-black/80 rounded-2xl overflow-hidden border-2 border-brand-gold/70 p-6 flex flex-col justify-between hover:border-brand-gold transition-all relative shadow-xl">
             <span class="absolute top-3 right-3 bg-brand-gold text-brand-charcoal text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full">Grand Luxury</span>
             <div>
-              <span class="bg-brand-gold/20 text-brand-goldLight border border-brand-gold/40 text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block mb-3">Ballroom 5-Star</span>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="bg-brand-gold/20 text-brand-goldLight border border-brand-gold/40 text-[10px] font-bold px-3 py-1 rounded-full uppercase inline-block">Ballroom 5-Star</span>
+                <button onclick="openVideoLightbox('https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-having-their-first-dance-42998-large.mp4', 'Video Konsep — The Royal Imperial Ballroom')" class="text-[11px] text-brand-goldLight hover:text-brand-gold flex items-center gap-1 font-semibold cursor-pointer" title="Lihat Video Konsep">
+                  <i class="fas fa-play-circle text-brand-gold"></i>
+                  <span>Video</span>
+                </button>
+              </div>
               <h3 class="font-serif text-xl font-bold text-white mb-2">The Royal Imperial</h3>
               
               <!-- BIG PRICE -->
@@ -423,10 +474,61 @@
               <button onclick="openBookingModal('The Royal Imperial Ballroom - Rp 120 Juta')" class="py-2.5 px-3 rounded-xl border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Konsultasi WA">
                 <i class="fab fa-whatsapp text-sm"></i>
               </button>
+              <button onclick="openComplaintModal('The Royal Imperial Ballroom')" class="py-2.5 px-3 rounded-xl border border-red-400/50 bg-red-950/30 text-red-200 hover:bg-red-900/60 text-xs font-bold flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer" title="Ajukan Komplain Paket Ini">
+                <i class="fas fa-exclamation-circle text-sm"></i>
+              </button>
             </div>
           </div>
+
+        </div>
+
+        <!-- PUSAT KOMPLAIN & GARANSI LAYANAN PAKET -->
+        <div id="complaint-center-box" class="mt-8 rounded-3xl bg-gradient-to-r from-[#1A1113] via-[#141010] to-[#1A1410] border border-brand-gold/35 p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-start gap-4 text-left">
+              <div class="w-12 h-12 rounded-2xl bg-brand-maroon/30 border border-brand-gold/40 flex items-center justify-center text-brand-gold shrink-0">
+                <i class="fas fa-headset text-xl"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-brand-maroon text-white">Garansi Layanan</span>
+                  <span class="text-xs text-brand-goldLight font-medium">Respon CS Prioritas Maks. 1×24 Jam</span>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Pusat Komplain & Pengaduan Paket</h3>
+                <p class="text-xs sm:text-sm text-gray-300 mt-1 max-w-2xl">
+                  Mengalami ketidaksesuaian vendor, kendala koordinasi kru, atau keluhan terkait paket pernikahan yang Anda pilih? Sampaikan komplain Anda secara resmi dan pantau tiket penanganannya.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button onclick="openComplaintModal()" class="px-6 py-3 rounded-full btn-maroon text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg cursor-pointer">
+                <i class="fas fa-comment-medical text-sm"></i>
+                <span>Ajukan Komplain Sekarang</span>
+              </button>
+              <button onclick="toggleComplaintHistory()" class="px-5 py-3 rounded-full btn-gold-outline text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-clipboard-list text-sm"></i>
+                <span>Riwayat Komplain (<span id="complaint-count">0</span>)</span>
+              </button>
+            </div>
           </div>
 
+          <!-- Collapsible Riwayat Komplain Pelanggan -->
+          <div id="complaint-history-panel" class="hidden mt-6 pt-6 border-t border-white/10 text-left">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand-goldLight flex items-center gap-2">
+                <i class="fas fa-ticket-alt text-brand-gold"></i>
+                <span>Daftar Tiket Komplain Anda</span>
+              </h4>
+              <span class="text-[11px] text-gray-400">Tersimpan otomatis di perangkat Anda</span>
+            </div>
+            <div id="complaint-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated dynamically via JS -->
+            </div>
+            <div id="complaint-empty-state" class="p-6 rounded-2xl bg-black/40 border border-white/10 text-center text-xs text-gray-400">
+              Belum ada tiket komplain yang diajukan. Klik <strong class="text-brand-goldLight">"Ajukan Komplain Sekarang"</strong> jika membutuhkan bantuan tim Customer Care kami.
+            </div>
+          </div>
         </div>
 
       </div>
@@ -466,6 +568,10 @@
           <input type="tel" id="modal-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
         </div>
         <div>
+          <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Email Aktif *</label>
+          <input type="email" id="modal-email" required placeholder="contoh@email.com" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+        </div>
+        <div>
           <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Estimasi Tanggal Acara</label>
           <input type="date" id="modal-date" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
         </div>
@@ -479,12 +585,150 @@
 
   <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
-    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-brand-gold text-3xl focus:outline-none z-50">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-brand-gold text-3xl focus:outline-none z-50 cursor-pointer">
       <i class="fas fa-times"></i>
     </button>
     <div class="max-w-4xl w-full flex flex-col items-center">
       <img id="lightbox-img" src="" alt="Full View Foto" class="max-h-[75vh] w-auto max-w-full rounded-xl object-contain shadow-2xl border border-brand-gold/40">
       <p id="lightbox-caption" class="font-serif text-lg sm:text-xl text-brand-goldLight font-bold mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Video Lightbox Modal -->
+  <div id="video-lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <button onclick="closeVideoLightbox()" class="absolute top-6 right-6 text-white/80 hover:text-brand-gold text-3xl focus:outline-none z-50 cursor-pointer">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <div class="w-full rounded-2xl overflow-hidden border border-brand-gold/40 bg-black shadow-2xl relative aspect-video">
+        <video id="lightbox-fallback-video" autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover hidden">
+          <source src="wedding-bg.mp4" type="video/mp4">
+        </video>
+        <iframe
+          id="lightbox-tiktok-iframe"
+          src=""
+          title="Video Showcase Player"
+          class="tiktok-full-cover opacity-0 transition-opacity duration-500 hidden"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
+          allowfullscreen>
+        </iframe>
+        <video id="lightbox-video" autoplay muted loop controls playsinline class="w-full h-full object-cover bg-black" onerror="fallbackToLocalVideo(this)">
+          <source id="lightbox-video-src" src="" type="video/mp4">
+          <source src="wedding-bg.mp4" type="video/mp4">
+        </video>
+        <button id="lightbox-sound-btn" onclick="toggleLightboxSound()" class="hidden absolute bottom-4 right-4 px-4 py-2 rounded-full bg-black/80 hover:bg-black border border-brand-gold/60 text-brand-goldLight text-xs font-semibold flex items-center gap-2 backdrop-blur-md transition-all shadow-lg cursor-pointer z-20">
+          <i id="lightbox-sound-icon" class="fas fa-volume-mute text-gray-300 text-xs"></i>
+          <span id="lightbox-sound-text">Suara: Hening</span>
+        </button>
+      </div>
+      <p id="lightbox-video-caption" class="font-serif text-lg sm:text-xl text-brand-goldLight font-bold mt-4 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Complaint Modal (Fitur Komplain Pilihan Paket) -->
+  <div id="complaint-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#141211] border border-brand-gold/50 rounded-3xl max-w-xl w-full p-6 sm:p-8 text-left shadow-2xl relative my-8">
+      <button onclick="closeComplaintModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-full bg-brand-maroon/40 border border-brand-gold/40 flex items-center justify-center text-brand-gold shrink-0">
+          <i class="fas fa-headset text-lg"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Formulir Komplain Layanan Paket</h3>
+          <p class="text-xs text-brand-goldLight">Ditangani langsung oleh Tim Manajemen & CS Prioritas Vanes WO</p>
+        </div>
+      </div>
+
+      <form id="complaint-form" onsubmit="submitComplaintForm(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Nama Pemesan / Mempelai *</label>
+            <input type="text" id="complaint-name" required placeholder="Contoh: Dimas & Sekar" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">No. WhatsApp Aktif *</label>
+            <input type="tel" id="complaint-wa" required placeholder="08xxxxxxxxxx" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Email Aktif *</label>
+          <input type="email" id="complaint-email" required placeholder="contoh@email.com" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Paket Terkait *</label>
+            <select id="complaint-package" required class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+              <option value="Paket Kraton Ageng (Adat Jawa)">Paket Kraton Ageng (Adat Jawa)</option>
+              <option value="Paket Parahyangan Kencana (Adat Sunda)">Paket Parahyangan Kencana (Adat Sunda)</option>
+              <option value="Paket Modern Elegance">Paket Modern Elegance</option>
+              <option value="The Royal Imperial Ballroom">The Royal Imperial Ballroom</option>
+              <option value="Layanan Umum / Lainnya">Layanan Umum / Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Kategori Komplain *</label>
+            <select id="complaint-category" required class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+              <option value="Kualitas Layanan Kru WO">Kualitas Layanan Kru WO</option>
+              <option value="Ketidaksesuaian Dekorasi / Vendor">Ketidaksesuaian Dekorasi / Vendor</option>
+              <option value="Jadwal & Koordinasi Acara">Jadwal & Koordinasi Acara</option>
+              <option value="Administrasi / Pembayaran">Administrasi / Pembayaran</option>
+              <option value="Kendala Lainnya">Kendala Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Prioritas Penanganan</label>
+            <select id="complaint-priority" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+              <option value="Normal">Normal (Maks. 1×24 Jam)</option>
+              <option value="Penting">Penting (Butuh Solusi Cepat)</option>
+              <option value="Mendesak / Hari-H">Mendesak / Hari-H Acara</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">No. Booking / Link Bukti (Opsional)</label>
+            <input type="text" id="complaint-ref" placeholder="Contoh: INV-2026 / link foto" class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-brand-goldLight mb-1">Detail Keluhan / Kronologi *</label>
+          <textarea id="complaint-detail" rows="3" required placeholder="Jelaskan kendala yang dialami agar tim kami dapat segera menindaklanjuti..." class="w-full bg-black/60 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl btn-maroon text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl cursor-pointer">
+          <i class="fas fa-paper-plane text-sm"></i>
+          <span>Kirim & Catat Tiket Komplain</span>
+        </button>
+      </form>
+
+      <div id="complaint-success-box" class="hidden space-y-4 py-2">
+        <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex items-start gap-3">
+          <i class="fas fa-check-circle text-emerald-400 text-xl mt-0.5"></i>
+          <div>
+            <p class="text-sm font-bold text-white">Komplain Berhasil Dicatat!</p>
+            <p class="text-xs text-gray-300 mt-1">
+              Nomor Tiket Anda: <strong id="complaint-ticket-badge" class="text-brand-gold"></strong>. Status komplain kini tampil di <em>Riwayat Komplain</em> pada halaman Pilihan Paket.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="sendLastComplaintToWA()" class="flex-1 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+            <i class="fab fa-whatsapp text-base"></i>
+            <span>Teruskan ke WhatsApp CS (0882-1650-0645)</span>
+          </button>
+          <button onclick="resetComplaintModal()" class="py-3.5 px-5 rounded-xl border border-white/20 hover:border-brand-gold text-xs font-bold uppercase tracking-wider text-gray-200 cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -668,6 +912,11 @@
             </div>
 
             <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1.5">Email Aktif *</label>
+              <input type="email" id="cart-client-email" required placeholder="contoh@email.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-brand-gold text-white text-sm outline-none transition-colors">
+            </div>
+
+            <div>
               <label class="block text-xs font-medium text-gray-300 mb-1.5">Lokasi / Venue / Kota Acara</label>
               <input type="text" id="cart-client-venue" placeholder="Contoh: Gedung Arsip / Hotel Mulia (Jakarta)" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-brand-gold text-white text-sm outline-none transition-colors">
             </div>
@@ -840,15 +1089,39 @@
     window.addEventListener('DOMContentLoaded', initVideoAndSoundAutoplay);
     window.addEventListener('load', initVideoAndSoundAutoplay);
 
-    // Keep TikTok playing in loop
+    // Keep TikTok playing in loop & trigger play on onPlayerReady
     window.addEventListener('message', (event) => {
       try {
         let data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (data && data['x-tiktok-player']) {
-          if (data.type === 'ended' || data.type === 'pause') {
-            sendTikTokCmd('seekTo', 0);
-            sendTikTokCmd('play');
+        if (!data || !data['x-tiktok-player']) return;
+
+        const heroEl = document.getElementById('tiktok-player');
+        const lightboxEl = document.getElementById('lightbox-tiktok-iframe');
+
+        let targetIframe = null;
+        if (heroEl && event.source === heroEl.contentWindow) targetIframe = heroEl;
+        else if (lightboxEl && event.source === lightboxEl.contentWindow) targetIframe = lightboxEl;
+        if (!targetIframe) return;
+
+        if (data.type === 'onPlayerReady') {
+          if (targetIframe === heroEl && isSoundActive) {
+            sendIframeCmd(targetIframe, 'play');
+            sendIframeCmd(targetIframe, 'unMute');
+            sendIframeCmd(targetIframe, 'changeVolume', 100);
+          } else {
+            sendIframeCmd(targetIframe, 'mute');
+            sendIframeCmd(targetIframe, 'play');
           }
+          targetIframe.classList.remove('opacity-0');
+          targetIframe.classList.add('opacity-100');
+        } else if (data.type === 'onStateChange' && data.value === 1) {
+          targetIframe.classList.remove('opacity-0');
+          targetIframe.classList.add('opacity-100');
+        } else if (data.type === 'ended' || (data.type === 'onStateChange' && data.value === 0)) {
+          sendIframeCmd(targetIframe, 'seekTo', 0);
+          sendIframeCmd(targetIframe, 'play');
+        } else if (data.type === 'pause' || (data.type === 'onStateChange' && data.value === 2)) {
+          sendIframeCmd(targetIframe, 'play');
         }
       } catch(e) {}
     });
@@ -1065,6 +1338,7 @@
 
       const clientName = document.getElementById('cart-client-name').value.trim();
       const clientWa = document.getElementById('cart-client-wa').value.trim();
+      const clientEmail = document.getElementById('cart-client-email').value.trim();
       const clientDate = document.getElementById('cart-client-date').value || 'Belum Ditentukan';
       const clientVenue = document.getElementById('cart-client-venue').value.trim() || 'Belum Ditentukan';
       const clientNotes = document.getElementById('cart-client-notes').value.trim() || '-';
@@ -1093,6 +1367,7 @@ ${packageListText}
 👤 *DATA CALON MEMPELAI:*
 • Nama Mempelai: *${clientName}*
 • No. WhatsApp: *${clientWa}*
+• Email: *${clientEmail}*
 • Perkiraan Tanggal Acara: *${clientDate}*
 • Lokasi / Venue: *${clientVenue}*
 • Catatan Tambahan: ${clientNotes}
@@ -1166,8 +1441,9 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       event.preventDefault();
       const name = document.getElementById('modal-name').value;
       const wa = document.getElementById('modal-wa').value;
+      const email = document.getElementById('modal-email').value;
       const date = document.getElementById('modal-date').value || 'Belum Ditentukan';
-      const msg = `Halo Vanes Wedding Organizer,%0A%0ASaya ingin konsultasi paket:%0A- Paket: ${encodeURIComponent(selectedPkg)}%0A- Mempelai: ${encodeURIComponent(name)}%0A- WhatsApp: ${encodeURIComponent(wa)}%0A- Tanggal: ${encodeURIComponent(date)}%0A%0AMohon info ketersediaan slot tim Vanes WO. Terima kasih!`;
+      const msg = `Halo Vanes Wedding Organizer,%0A%0ASaya ingin konsultasi / reservasi paket:%0A- Paket: ${encodeURIComponent(selectedPkg)}%0A- Mempelai: ${encodeURIComponent(name)}%0A- WhatsApp: ${encodeURIComponent(wa)}%0A- Email: ${encodeURIComponent(email)}%0A- Tanggal: ${encodeURIComponent(date)}%0A%0AMohon info ketersediaan slot tim Vanes WO. Terima kasih!`;
       window.open(`https://wa.me/6288216500645?text=${msg}`, '_blank');
       closeBookingModal();
     }
@@ -1183,8 +1459,345 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       window.open(`https://wa.me/6288216500645?text=${msg}`, '_blank');
     }
 
+    // Video Lightbox & Fallback
+    function fallbackToLocalVideo(videoEl) {
+      if (!videoEl || videoEl.dataset.fallbackApplied === 'true') return;
+      videoEl.dataset.fallbackApplied = 'true';
+      videoEl.src = 'wedding-bg.mp4';
+      videoEl.load();
+      videoEl.play().catch(() => {});
+    }
+
+    let lightboxSoundOn = false;
+
+    function sendIframeCmd(iframeEl, commandType, val = '') {
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      const payload = {
+        'x-tiktok-player': true,
+        type: commandType,
+        value: val
+      };
+      try {
+        iframeEl.contentWindow.postMessage(payload, '*');
+        iframeEl.contentWindow.postMessage(JSON.stringify(payload), '*');
+      } catch(e) {}
+    }
+
+    function bindTikTokIframeAutoplay(iframeEl) {
+      if (!iframeEl) return;
+      iframeEl.onload = () => {
+        [200, 700, 1500].forEach(delay => {
+          setTimeout(() => {
+            sendIframeCmd(iframeEl, 'mute');
+            sendIframeCmd(iframeEl, 'play');
+          }, delay);
+        });
+      };
+    }
+
+    function toggleLightboxSound() {
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const icon = document.getElementById('lightbox-sound-icon');
+      const text = document.getElementById('lightbox-sound-text');
+      lightboxSoundOn = !lightboxSoundOn;
+      if (lightboxSoundOn) {
+        sendIframeCmd(tiktokEl, 'play');
+        sendIframeCmd(tiktokEl, 'unMute');
+        sendIframeCmd(tiktokEl, 'changeVolume', 100);
+        if (icon) icon.className = 'fas fa-volume-up text-brand-gold text-xs';
+        if (text) text.textContent = 'Suara: Aktif';
+      } else {
+        sendIframeCmd(tiktokEl, 'mute');
+        if (icon) icon.className = 'fas fa-volume-mute text-gray-300 text-xs';
+        if (text) text.textContent = 'Suara: Hening';
+      }
+    }
+
+    function openTikTokLightbox(videoId, caption) {
+      const modal = document.getElementById('video-lightbox-modal');
+      const fallbackVideo = document.getElementById('lightbox-fallback-video');
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const video = document.getElementById('lightbox-video');
+      const soundBtn = document.getElementById('lightbox-sound-btn');
+      const icon = document.getElementById('lightbox-sound-icon');
+      const text = document.getElementById('lightbox-sound-text');
+      const captionEl = document.getElementById('lightbox-video-caption');
+      if (!modal || !tiktokEl) return;
+
+      if (video) {
+        video.pause();
+        video.classList.add('hidden');
+      }
+      if (fallbackVideo) {
+        fallbackVideo.classList.remove('hidden');
+        fallbackVideo.play().catch(() => {});
+      }
+      lightboxSoundOn = false;
+      if (soundBtn) soundBtn.classList.remove('hidden');
+      if (icon) icon.className = 'fas fa-volume-mute text-gray-300 text-xs';
+      if (text) text.textContent = 'Suara: Hening';
+
+      tiktokEl.classList.add('opacity-0');
+      tiktokEl.classList.remove('opacity-100');
+      bindTikTokIframeAutoplay(tiktokEl);
+      tiktokEl.src = `https://www.tiktok.com/player/v1/${videoId}?autoplay=1&muted=1&loop=1&controls=0&play_button=0&description=0&music_info=0&rel=0`;
+      tiktokEl.classList.remove('hidden');
+      if (captionEl) captionEl.textContent = caption || '';
+      modal.classList.remove('hidden');
+    }
+
+    function openVideoLightbox(src, caption) {
+      const modal = document.getElementById('video-lightbox-modal');
+      const fallbackVideo = document.getElementById('lightbox-fallback-video');
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const video = document.getElementById('lightbox-video');
+      const soundBtn = document.getElementById('lightbox-sound-btn');
+      const captionEl = document.getElementById('lightbox-video-caption');
+      if (!modal || !video) return;
+      if (fallbackVideo) {
+        fallbackVideo.pause();
+        fallbackVideo.classList.add('hidden');
+      }
+      if (tiktokEl) {
+        tiktokEl.src = '';
+        tiktokEl.classList.add('hidden');
+      }
+      if (soundBtn) soundBtn.classList.add('hidden');
+      video.classList.remove('hidden');
+      video.dataset.fallbackApplied = 'false';
+      video.muted = true;
+      video.src = src;
+      if (captionEl) captionEl.textContent = caption || '';
+      modal.classList.remove('hidden');
+      video.load();
+      video.play().catch(() => {});
+    }
+
+    function closeVideoLightbox() {
+      const modal = document.getElementById('video-lightbox-modal');
+      const fallbackVideo = document.getElementById('lightbox-fallback-video');
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const video = document.getElementById('lightbox-video');
+      const soundBtn = document.getElementById('lightbox-sound-btn');
+      if (fallbackVideo) {
+        fallbackVideo.pause();
+        fallbackVideo.classList.add('hidden');
+      }
+      if (tiktokEl) {
+        tiktokEl.src = '';
+        tiktokEl.classList.add('hidden');
+      }
+      if (soundBtn) soundBtn.classList.add('hidden');
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      if (modal) modal.classList.add('hidden');
+    }
+
+    const videoLightboxEl = document.getElementById('video-lightbox-modal');
+    if (videoLightboxEl) {
+      videoLightboxEl.addEventListener('click', (e) => {
+        if (e.target.id === 'video-lightbox-modal') closeVideoLightbox();
+      });
+    }
+
+    // Fitur Komplain Pilihan Paket
+    const COMPLAINT_STORAGE_KEY = 'vanes_wedding_complaints';
+    let lastSubmittedComplaint = null;
+
+    function getComplaints() {
+      try {
+        const stored = localStorage.getItem(COMPLAINT_STORAGE_KEY);
+        return stored ? JSON.parse(stored) : [];
+      } catch(e) {
+        return [];
+      }
+    }
+
+    function saveComplaints(list) {
+      try {
+        localStorage.setItem(COMPLAINT_STORAGE_KEY, JSON.stringify(list));
+      } catch(e) {}
+      renderComplaints();
+    }
+
+    function openComplaintModal(packageName = '') {
+      const modal = document.getElementById('complaint-modal');
+      const form = document.getElementById('complaint-form');
+      const successBox = document.getElementById('complaint-success-box');
+      const pkgSelect = document.getElementById('complaint-package');
+      if (form) form.classList.remove('hidden');
+      if (successBox) successBox.classList.add('hidden');
+      if (pkgSelect && packageName) pkgSelect.value = packageName;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeComplaintModal() {
+      const modal = document.getElementById('complaint-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function resetComplaintModal() {
+      const form = document.getElementById('complaint-form');
+      const successBox = document.getElementById('complaint-success-box');
+      if (form) {
+        form.reset();
+        form.classList.remove('hidden');
+      }
+      if (successBox) successBox.classList.add('hidden');
+      closeComplaintModal();
+    }
+
+    const complaintModalEl = document.getElementById('complaint-modal');
+    if (complaintModalEl) {
+      complaintModalEl.addEventListener('click', (e) => {
+        if (e.target.id === 'complaint-modal') closeComplaintModal();
+      });
+    }
+
+    function submitComplaintForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('complaint-name').value.trim();
+      const wa = document.getElementById('complaint-wa').value.trim();
+      const email = document.getElementById('complaint-email').value.trim();
+      const pkg = document.getElementById('complaint-package').value;
+      const category = document.getElementById('complaint-category').value;
+      const priority = document.getElementById('complaint-priority').value;
+      const ref = document.getElementById('complaint-ref').value.trim() || '-';
+      const detail = document.getElementById('complaint-detail').value.trim();
+
+      const now = new Date();
+      const ymd = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const ticketId = `CMP-${ymd}-${rand}`;
+
+      const ticket = {
+        id: ticketId,
+        name,
+        wa,
+        email,
+        pkg,
+        category,
+        priority,
+        ref,
+        detail,
+        status: 'Menunggu Tindak Lanjut CS',
+        createdAt: now.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+      };
+
+      const complaints = getComplaints();
+      complaints.unshift(ticket);
+      saveComplaints(complaints);
+      lastSubmittedComplaint = ticket;
+
+      const form = document.getElementById('complaint-form');
+      const successBox = document.getElementById('complaint-success-box');
+      const ticketBadge = document.getElementById('complaint-ticket-badge');
+      const historyPanel = document.getElementById('complaint-history-panel');
+
+      if (ticketBadge) ticketBadge.textContent = ticketId;
+      if (form) form.classList.add('hidden');
+      if (successBox) successBox.classList.remove('hidden');
+      if (historyPanel) historyPanel.classList.remove('hidden');
+
+      showToast(`Komplain ${ticketId}`, 'Tiket komplain tersimpan di riwayat Anda.');
+    }
+
+    function sendComplaintToWA(ticket) {
+      if (!ticket) return;
+      const msg =
+`Halo *Customer Care Vanes Wedding Organizer*,
+Saya ingin mengajukan *KOMPLAIN LAYANAN PAKET*:
+
+🎫 *ID Tiket:* ${ticket.id}
+📦 *Paket:* ${ticket.pkg}
+📂 *Kategori:* ${ticket.category}
+⚡ *Prioritas:* ${ticket.priority}
+👤 *Nama Mempelai:* ${ticket.name}
+📱 *No. WA:* ${ticket.wa}
+📧 *Email:* ${ticket.email || '-'}
+🧾 *No. Booking / Bukti:* ${ticket.ref}
+
+📝 *Detail Keluhan:*
+${ticket.detail}
+
+Mohon segera ditindaklanjuti oleh tim Manajemen Vanes WO. Terima kasih.`;
+
+      window.open(`https://wa.me/6288216500645?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendLastComplaintToWA() {
+      if (lastSubmittedComplaint) sendComplaintToWA(lastSubmittedComplaint);
+    }
+
+    function sendSavedComplaintToWA(index) {
+      const complaints = getComplaints();
+      if (complaints[index]) sendComplaintToWA(complaints[index]);
+    }
+
+    function deleteComplaint(index) {
+      const complaints = getComplaints();
+      if (index >= 0 && index < complaints.length) {
+        const removed = complaints.splice(index, 1);
+        saveComplaints(complaints);
+        if (removed.length > 0) showToast(removed[0].id, 'Riwayat tiket komplain dihapus.');
+      }
+    }
+
+    function toggleComplaintHistory() {
+      const panel = document.getElementById('complaint-history-panel');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    function renderComplaints() {
+      const complaints = getComplaints();
+      const countEl = document.getElementById('complaint-count');
+      const listEl = document.getElementById('complaint-history-list');
+      const emptyEl = document.getElementById('complaint-empty-state');
+
+      if (countEl) countEl.textContent = complaints.length;
+      if (!listEl || !emptyEl) return;
+
+      if (complaints.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = complaints.map((item, idx) => `
+          <div class="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-brand-gold">${item.id}</span>
+              <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-500/40">${item.status}</span>
+            </div>
+            <div>
+              <h5 class="text-sm font-bold text-white">${item.pkg}</h5>
+              <p class="text-[11px] text-brand-goldLight">${item.category} • Prioritas: ${item.priority}</p>
+              ${item.email ? `<p class="text-[11px] text-gray-400 mt-0.5"><i class="far fa-envelope text-brand-gold mr-1"></i>${item.email}</p>` : ''}
+            </div>
+            <p class="text-xs text-gray-300 leading-relaxed bg-white/[0.03] p-2.5 rounded-xl border border-white/5">${item.detail}</p>
+            <div class="flex items-center justify-between pt-1 text-[11px] text-gray-400">
+              <span>${item.name} • ${item.createdAt}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="sendSavedComplaintToWA(${idx})" class="px-2.5 py-1 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366]/35 text-[#25D366] font-bold cursor-pointer" title="Kirim ulang ke WhatsApp CS">
+                  <i class="fab fa-whatsapp mr-1"></i>Kirim WA
+                </button>
+                <button onclick="deleteComplaint(${idx})" class="px-2 py-1 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-300 cursor-pointer" title="Hapus tiket">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
     // Initial render on load
-    window.addEventListener('DOMContentLoaded', renderCartUI);
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCartUI();
+      renderComplaints();
+    });
   </script>
 
 </body>
