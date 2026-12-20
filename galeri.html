@@ -193,6 +193,20 @@
       color: #FFFFFF;
       border-color: #D4AF37;
     }
+
+    /* Full-Cover Video Embed (fills 100% container cleanly without black bars or platform UI) */
+    .tiktok-full-cover {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 325%;
+      min-height: 100%;
+      border: none;
+      transform: translate(-50%, -50%) scale(1.08);
+      transform-origin: center center;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-[#0C0A09] text-white font-sans antialiased selection:bg-brand-maroon selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
@@ -308,8 +322,8 @@
           </div>
 
           <!-- Photo Item 2 -->
-          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90', 'Rian & Annisa — Sunda Siger Glamour')">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Rian & Annisa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/8/8f/Wedding_in_action.JPG', 'Rian & Annisa — Sunda Siger Glamour')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Wedding_in_action.JPG" alt="Rian & Annisa (Adat Sunda Siger)" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
             <span class="absolute top-4 left-4 bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
               <i class="fas fa-image text-brand-gold mr-1"></i> Foto
@@ -333,27 +347,35 @@
             </div>
           </div>
 
-          <!-- Video Katalog Item 1 (TikTok @pendhopoayemtentrem) -->
-          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/50 relative group h-80 bg-black flex flex-col">
+          <!-- Video Katalog Item 1 (Full-Cover Cinematic Video) -->
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openTikTokLightbox('7630659209889139988', 'Video Katalog — Prosesi Adat Jawa Sakral (Kraton Ageng)')">
             <iframe
-              src="https://www.tiktok.com/player/v1/7605425012518014226?autoplay=0&loop=1&controls=1&rel=0"
-              title="Video Katalog TikTok @pendhopoayemtentrem"
-              class="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              id="katalog-tiktok-iframe"
+              src="https://www.tiktok.com/player/v1/7630659209889139988?autoplay=1&muted=1&loop=1&controls=0&play_button=0&description=0&music_info=0&rel=0"
+              title="Video Katalog Prosesi Adat Jawa Sakral"
+              class="tiktok-full-cover"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
               allowfullscreen>
             </iframe>
-            <span class="absolute top-3 left-3 bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-brand-gold/40 pointer-events-none">
-              <i class="fab fa-tiktok text-brand-gold mr-1"></i> @pendhopoayemtentrem
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20"></div>
+            <span class="absolute top-4 left-4 bg-brand-maroon text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-brand-gold/40">
+              <i class="fas fa-video text-brand-gold mr-1"></i> Video Katalog
             </span>
-            <button onclick="openTikTokLightbox('7605425012518014226', 'Video Katalog — Pendhopo Ayem Tentrem (@pendhopoayemtentrem)', 'https://www.tiktok.com/@pendhopoayemtentrem/video/7605425012518014226?is_from_webapp=1&sender_device=pc&web_id=7628075263754110482')" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 hover:bg-brand-gold hover:text-brand-charcoal border border-brand-gold/50 text-brand-goldLight text-[10px] font-bold uppercase cursor-pointer transition-all" title="Perbesar Video">
-              <i class="fas fa-expand mr-1"></i>Perbesar
-            </button>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-black/70 border-2 border-brand-gold text-brand-gold flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl">
+                <i class="fas fa-play text-lg ml-0.5"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-5 left-5 right-5 text-left">
+              <span class="text-[11px] text-brand-goldLight uppercase font-medium">Kraton Ageng Adat Jawa</span>
+              <h4 class="font-serif text-xl font-bold text-white">Prosesi Adat Jawa Sakral</h4>
+            </div>
           </div>
 
           <!-- Video Katalog Item 2 -->
-          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4', 'Video Katalog — Kirab Pengantin Sakral (Dimas & Sekar)')">
-            <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="fallbackToLocalVideo(this)">
-              <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4" type="video/mp4">
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/40627/40627-720.mp4', 'Video Katalog — Kirab Pengantin Sakral (Dimas & Sekar)')">
+            <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="fallbackToLocalVideo(this)">
+              <source src="https://assets.mixkit.co/videos/40627/40627-720.mp4" type="video/mp4">
               <source src="wedding-bg.mp4" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20"></div>
@@ -371,9 +393,10 @@
             </div>
           </div>
 
-          <!-- Video Katalog Item 3 (Local wedding-bg.mp4) -->
-          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('wedding-bg.mp4', 'Video Katalog — Aftermovie Parahyangan Kencana (Rian & Annisa)')">
-            <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <!-- Video Katalog Item 3 -->
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/40601/40601-720.mp4', 'Video Katalog — Aftermovie Parahyangan Kencana (Rian & Annisa)')">
+            <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="fallbackToLocalVideo(this)">
+              <source src="https://assets.mixkit.co/videos/40601/40601-720.mp4" type="video/mp4">
               <source src="wedding-bg.mp4" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20"></div>
@@ -460,26 +483,31 @@
       <i class="fas fa-times"></i>
     </button>
     <div class="max-w-4xl w-full flex flex-col items-center">
-      <div class="w-full rounded-2xl overflow-hidden border border-brand-gold/40 bg-black shadow-2xl">
+      <div class="w-full rounded-2xl overflow-hidden border border-brand-gold/40 bg-black shadow-2xl relative aspect-video">
         <iframe
           id="lightbox-tiktok-iframe"
           src=""
-          title="TikTok Video Player"
-          class="w-full h-[70vh] border-0 hidden"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          title="Video Showcase Player"
+          class="tiktok-full-cover hidden"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share"
           allowfullscreen>
         </iframe>
-        <video id="lightbox-video" controls playsinline class="w-full max-h-[75vh] bg-black" onerror="fallbackToLocalVideo(this)">
+        <video id="lightbox-video" controls playsinline class="w-full h-full object-cover bg-black" onerror="fallbackToLocalVideo(this)">
           <source id="lightbox-video-src" src="" type="video/mp4">
           <source src="wedding-bg.mp4" type="video/mp4">
         </video>
+        <div class="absolute bottom-4 right-4 flex items-center gap-2 z-20">
+          <button id="lightbox-play-btn" onclick="toggleLightboxPlay()" class="hidden px-4 py-2 rounded-full bg-brand-maroon/90 hover:bg-brand-maroonDark border border-brand-gold/60 text-white text-xs font-semibold flex items-center gap-2 backdrop-blur-md transition-all shadow-lg cursor-pointer">
+            <i id="lightbox-play-icon" class="fas fa-pause text-brand-gold text-xs"></i>
+            <span id="lightbox-play-text">Putar / Jeda</span>
+          </button>
+          <button id="lightbox-sound-btn" onclick="toggleLightboxSound()" class="hidden px-4 py-2 rounded-full bg-black/80 hover:bg-black border border-brand-gold/60 text-brand-goldLight text-xs font-semibold flex items-center gap-2 backdrop-blur-md transition-all shadow-lg cursor-pointer">
+            <i id="lightbox-sound-icon" class="fas fa-volume-up text-brand-gold text-xs"></i>
+            <span id="lightbox-sound-text">Suara: Aktif</span>
+          </button>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
-        <p id="lightbox-video-caption" class="font-serif text-lg sm:text-xl text-brand-goldLight font-bold text-center"></p>
-        <a id="lightbox-tiktok-link" href="#" target="_blank" class="hidden px-4 py-1.5 rounded-full border border-brand-gold/60 text-brand-goldLight hover:bg-brand-gold hover:text-brand-charcoal text-xs font-bold uppercase tracking-wider transition-all">
-          <i class="fab fa-tiktok mr-1"></i> Buka di TikTok
-        </a>
-      </div>
+      <p id="lightbox-video-caption" class="font-serif text-lg sm:text-xl text-brand-goldLight font-bold mt-4 text-center"></p>
     </div>
   </div>
 
@@ -840,15 +868,41 @@
     window.addEventListener('DOMContentLoaded', initVideoAndSoundAutoplay);
     window.addEventListener('load', initVideoAndSoundAutoplay);
 
-    // Keep TikTok playing in loop
+    // Keep TikTok playing in loop & trigger play on onPlayerReady
     window.addEventListener('message', (event) => {
       try {
         let data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (data && data['x-tiktok-player']) {
-          if (data.type === 'ended' || data.type === 'pause') {
-            sendTikTokCmd('seekTo', 0);
-            sendTikTokCmd('play');
+        if (!data || !data['x-tiktok-player']) return;
+
+        const heroEl = document.getElementById('tiktok-player');
+        const katalogEl = document.getElementById('katalog-tiktok-iframe');
+        const lightboxEl = document.getElementById('lightbox-tiktok-iframe');
+
+        let targetIframe = null;
+        if (heroEl && event.source === heroEl.contentWindow) targetIframe = heroEl;
+        else if (katalogEl && event.source === katalogEl.contentWindow) targetIframe = katalogEl;
+        else if (lightboxEl && event.source === lightboxEl.contentWindow) targetIframe = lightboxEl;
+        if (!targetIframe) return;
+
+        if (data.type === 'onPlayerReady') {
+          if (targetIframe === lightboxEl) {
+            sendIframeCmd(targetIframe, 'mute');
+            sendIframeCmd(targetIframe, 'play');
+            if (lightboxSoundOn) {
+              setTimeout(() => {
+                sendIframeCmd(targetIframe, 'unMute');
+                sendIframeCmd(targetIframe, 'changeVolume', 100);
+              }, 150);
+            }
+          } else {
+            sendIframeCmd(targetIframe, 'mute');
+            sendIframeCmd(targetIframe, 'play');
           }
+        } else if (data.type === 'ended' || (data.type === 'onStateChange' && data.value === 0)) {
+          sendIframeCmd(targetIframe, 'seekTo', 0);
+          sendIframeCmd(targetIframe, 'play');
+        } else if (data.type === 'pause' && targetIframe === heroEl) {
+          sendIframeCmd(targetIframe, 'play');
         }
       } catch(e) {}
     });
@@ -1195,29 +1249,106 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       videoEl.play().catch(() => {});
     }
 
-    function openTikTokLightbox(videoId, caption, tiktokUrl = '') {
+    let lightboxSoundOn = true;
+    let lightboxPlaying = true;
+
+    function sendIframeCmd(iframeEl, commandType, val = '') {
+      if (!iframeEl || !iframeEl.contentWindow) return;
+      const payload = {
+        'x-tiktok-player': true,
+        type: commandType,
+        value: val
+      };
+      try {
+        iframeEl.contentWindow.postMessage(payload, '*');
+        iframeEl.contentWindow.postMessage(JSON.stringify(payload), '*');
+      } catch(e) {}
+    }
+
+    function bindTikTokIframeAutoplay(iframeEl, startUnmuted = false) {
+      if (!iframeEl) return;
+      iframeEl.onload = () => {
+        setTimeout(() => {
+          sendIframeCmd(iframeEl, 'mute');
+          sendIframeCmd(iframeEl, 'play');
+          if (startUnmuted) {
+            setTimeout(() => {
+              sendIframeCmd(iframeEl, 'unMute');
+              sendIframeCmd(iframeEl, 'changeVolume', 100);
+            }, 250);
+          }
+        }, 300);
+      };
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindTikTokIframeAutoplay(document.getElementById('katalog-tiktok-iframe'), false);
+    });
+
+    function toggleLightboxPlay() {
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const icon = document.getElementById('lightbox-play-icon');
+      const text = document.getElementById('lightbox-play-text');
+      lightboxPlaying = !lightboxPlaying;
+      if (lightboxPlaying) {
+        sendIframeCmd(tiktokEl, 'play');
+        if (icon) icon.className = 'fas fa-pause text-brand-gold text-xs';
+        if (text) text.textContent = 'Putar / Jeda';
+      } else {
+        sendIframeCmd(tiktokEl, 'pause');
+        if (icon) icon.className = 'fas fa-play text-brand-gold text-xs';
+        if (text) text.textContent = 'Putar Video';
+      }
+    }
+
+    function toggleLightboxSound() {
+      const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
+      const icon = document.getElementById('lightbox-sound-icon');
+      const text = document.getElementById('lightbox-sound-text');
+      lightboxSoundOn = !lightboxSoundOn;
+      if (lightboxSoundOn) {
+        sendIframeCmd(tiktokEl, 'play');
+        sendIframeCmd(tiktokEl, 'unMute');
+        sendIframeCmd(tiktokEl, 'changeVolume', 100);
+        if (icon) icon.className = 'fas fa-volume-up text-brand-gold text-xs';
+        if (text) text.textContent = 'Suara: Aktif';
+      } else {
+        sendIframeCmd(tiktokEl, 'mute');
+        if (icon) icon.className = 'fas fa-volume-mute text-gray-300 text-xs';
+        if (text) text.textContent = 'Suara: Hening';
+      }
+    }
+
+    function openTikTokLightbox(videoId, caption) {
       const modal = document.getElementById('video-lightbox-modal');
       const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
       const video = document.getElementById('lightbox-video');
+      const playBtn = document.getElementById('lightbox-play-btn');
+      const soundBtn = document.getElementById('lightbox-sound-btn');
+      const playIcon = document.getElementById('lightbox-play-icon');
+      const playText = document.getElementById('lightbox-play-text');
+      const icon = document.getElementById('lightbox-sound-icon');
+      const text = document.getElementById('lightbox-sound-text');
       const captionEl = document.getElementById('lightbox-video-caption');
-      const linkEl = document.getElementById('lightbox-tiktok-link');
       if (!modal || !tiktokEl) return;
 
       if (video) {
         video.pause();
         video.classList.add('hidden');
       }
-      tiktokEl.src = `https://www.tiktok.com/player/v1/${videoId}?autoplay=1&loop=1&controls=1&rel=0`;
+      lightboxPlaying = true;
+      lightboxSoundOn = true;
+      if (playBtn) playBtn.classList.remove('hidden');
+      if (soundBtn) soundBtn.classList.remove('hidden');
+      if (playIcon) playIcon.className = 'fas fa-pause text-brand-gold text-xs';
+      if (playText) playText.textContent = 'Putar / Jeda';
+      if (icon) icon.className = 'fas fa-volume-up text-brand-gold text-xs';
+      if (text) text.textContent = 'Suara: Aktif';
+
+      bindTikTokIframeAutoplay(tiktokEl, true);
+      tiktokEl.src = `https://www.tiktok.com/player/v1/${videoId}?autoplay=1&muted=1&loop=1&controls=0&play_button=0&description=0&music_info=0&rel=0`;
       tiktokEl.classList.remove('hidden');
       if (captionEl) captionEl.textContent = caption || '';
-      if (linkEl) {
-        if (tiktokUrl) {
-          linkEl.href = tiktokUrl;
-          linkEl.classList.remove('hidden');
-        } else {
-          linkEl.classList.add('hidden');
-        }
-      }
       modal.classList.remove('hidden');
     }
 
@@ -1225,14 +1356,16 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       const modal = document.getElementById('video-lightbox-modal');
       const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
       const video = document.getElementById('lightbox-video');
+      const playBtn = document.getElementById('lightbox-play-btn');
+      const soundBtn = document.getElementById('lightbox-sound-btn');
       const captionEl = document.getElementById('lightbox-video-caption');
-      const linkEl = document.getElementById('lightbox-tiktok-link');
       if (!modal || !video) return;
       if (tiktokEl) {
         tiktokEl.src = '';
         tiktokEl.classList.add('hidden');
       }
-      if (linkEl) linkEl.classList.add('hidden');
+      if (playBtn) playBtn.classList.add('hidden');
+      if (soundBtn) soundBtn.classList.add('hidden');
       video.classList.remove('hidden');
       video.dataset.fallbackApplied = 'false';
       video.src = src;
@@ -1246,10 +1379,14 @@ Mohon konfirmasi ketersediaan jadwal tim WO dan rekening resmi pembayaran DP. Te
       const modal = document.getElementById('video-lightbox-modal');
       const tiktokEl = document.getElementById('lightbox-tiktok-iframe');
       const video = document.getElementById('lightbox-video');
+      const playBtn = document.getElementById('lightbox-play-btn');
+      const soundBtn = document.getElementById('lightbox-sound-btn');
       if (tiktokEl) {
         tiktokEl.src = '';
         tiktokEl.classList.add('hidden');
       }
+      if (playBtn) playBtn.classList.add('hidden');
+      if (soundBtn) soundBtn.classList.add('hidden');
       if (video) {
         video.pause();
         video.removeAttribute('src');

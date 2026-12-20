@@ -477,8 +477,8 @@
             <!-- Video Item 2 -->
             <button onclick="selectHomeVideo(1, this)" class="home-playlist-item text-left p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-gold/60 transition-all flex items-center gap-3.5 cursor-pointer group">
               <div class="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/20 bg-black">
-                <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
-                  <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4" type="video/mp4">
+                <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="fallbackToLocalVideo(this)">
+                  <source src="https://assets.mixkit.co/videos/40627/40627-720.mp4" type="video/mp4">
                   <source src="wedding-bg.mp4" type="video/mp4">
                 </video>
                 <span class="absolute inset-0 bg-black/35 flex items-center justify-center">
@@ -492,10 +492,11 @@
               </div>
             </button>
 
-            <!-- Video Item 3 (Local wedding-bg.mp4) -->
+            <!-- Video Item 3 -->
             <button onclick="selectHomeVideo(2, this)" class="home-playlist-item text-left p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-gold/60 transition-all flex items-center gap-3.5 cursor-pointer group">
               <div class="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 border border-white/20 bg-black">
-                <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="fallbackToLocalVideo(this)">
+                  <source src="https://assets.mixkit.co/videos/40601/40601-720.mp4" type="video/mp4">
                   <source src="wedding-bg.mp4" type="video/mp4">
                 </video>
                 <span class="absolute inset-0 bg-black/35 flex items-center justify-center">
@@ -908,8 +909,8 @@
           </div>
 
           <!-- Photo Item 2 -->
-          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90', 'Rian & Annisa — Sunda Siger Glamour')">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Rian & Annisa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div data-catalog-type="photo" class="catalog-card rounded-2xl overflow-hidden border border-white/10 relative group h-80 cursor-pointer" onclick="openLightbox('https://upload.wikimedia.org/wikipedia/commons/8/8f/Wedding_in_action.JPG', 'Rian & Annisa — Sunda Siger Glamour')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Wedding_in_action.JPG" alt="Rian & Annisa (Adat Sunda Siger)" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
             <span class="absolute top-4 left-4 bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">
               <i class="fas fa-image text-brand-gold mr-1"></i> Foto
@@ -962,9 +963,9 @@
           </div>
 
           <!-- Video Katalog Item 2 -->
-          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4', 'Video Katalog — Kirab Pengantin Sakral (Dimas & Sekar)')">
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/40627/40627-720.mp4', 'Video Katalog — Kirab Pengantin Sakral (Dimas & Sekar)')">
             <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="fallbackToLocalVideo(this)">
-              <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4" type="video/mp4">
+              <source src="https://assets.mixkit.co/videos/40627/40627-720.mp4" type="video/mp4">
               <source src="wedding-bg.mp4" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/15 pointer-events-none"></div>
@@ -982,9 +983,10 @@
             </div>
           </div>
 
-          <!-- Video Katalog Item 3 (Local wedding-bg.mp4) -->
-          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('wedding-bg.mp4', 'Video Katalog — Aftermovie Parahyangan Kencana (Rian & Annisa)')">
-            <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <!-- Video Katalog Item 3 -->
+          <div data-catalog-type="video" class="catalog-card rounded-2xl overflow-hidden border border-brand-gold/40 relative group h-80 cursor-pointer bg-black" onclick="openVideoLightbox('https://assets.mixkit.co/videos/40601/40601-720.mp4', 'Video Katalog — Aftermovie Parahyangan Kencana (Rian & Annisa)')">
+            <video autoplay muted loop playsinline preload="auto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="fallbackToLocalVideo(this)">
+              <source src="https://assets.mixkit.co/videos/40601/40601-720.mp4" type="video/mp4">
               <source src="wedding-bg.mp4" type="video/mp4">
             </video>
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/15 pointer-events-none"></div>
@@ -1716,7 +1718,7 @@
       },
       {
         type: 'mp4',
-        src: 'https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-walking-out-of-a-church-43000-large.mp4',
+        src: 'https://assets.mixkit.co/videos/40627/40627-720.mp4',
         poster: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80',
         badge: 'Kirab & Akad',
         title: 'Prosesi Kirab Pengantin Sakral',
@@ -1724,7 +1726,7 @@
       },
       {
         type: 'mp4',
-        src: 'wedding-bg.mp4',
+        src: 'https://assets.mixkit.co/videos/40601/40601-720.mp4',
         poster: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80',
         badge: 'Adat & Klasik',
         title: 'Cinematic Wedding Highlight — Vanes WO',
